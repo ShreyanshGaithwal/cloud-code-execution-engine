@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Cloud Code Execution Engine</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@500;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+
+</head>
+
+<body>
+
+<!-- REPLACE ONLY THIS PART INSIDE index.html HEADER -->
+
+<div class="header">
+
+    ☁ Cloud Code Execution Engine
+
+    <div class="auth-buttons">
+
+        {% if username %}
+
+            <span class="user-name">
+                👤 {{ username }}
+            </span>
+
+            <a href="/logout">Logout</a>
+
+        {% else %}
+
+            <a href="/login">Login</a>
+            <a href="/signup">Signup</a>
+
+        {% endif %}
+
+    </div>
+
+</div>
+</div>
+
+    <div class="container">
+
+        <form id="codeForm">
+
+            <div class="controls">
+                <div>
+                    <select name="language" id="language">
+                        <option value="python">Python</option>
+                        <option value="cpp">C++</option>
+                        <option value="java">Java</option>
+                    </select>
+
+                    <select id="theme">
+                        <option value="default">Default Theme</option>
+                        <option value="hacker">Hacker Theme</option>
+                    </select>
+                </div>
+
+                <button type="submit">▶ Run Code</button>
+            </div>
+
+
+            <div class="editor-container">
+
+                <div class="editor-wrapper">
+                    <div id="lineNumbers" class="line-numbers"></div>
+                    <textarea id="codeArea" name="code"></textarea>
+                </div>
+
+                <pre id="output">Output will appear here...</pre>
+
+            </div>
+
+
+
+        </form>
+
+        <div class="footer">
+            Runs code securely on server using Flask & subprocess
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById("codeForm");
+        const textarea = document.getElementById("codeArea");
+        const languageSelect = document.getElementById("language");
+
+        const pythonTemplate = `## write your Python Code Buddy`;
+
+        const cppTemplate = `#include <iostream>
+using namespace std;
+
+int main() {
+    // Your code here
+    return 0;
+}`;
+        const javaTemplate = `public class Main {
+    public static void main(String[] args) {
+        // Your code here
+    }
+}`;
+
+
+        // Load default template
+        textarea.value = pythonTemplate;
+
+        // Switch boilerplate on language change
+        languageSelect.addEventListener("change", function () {
+            if (this.value === "python") {
+                textarea.value = pythonTemplate;
+            } else if (this.value === "cpp") {
+                textarea.value = cppTemplate;
+            } else if (this.value === "java") {
+                textarea.value = javaTemplate;
+            }
+        });
+
+
+        // Submit code
+        form.onsubmit = async function (e) {
+            e.preventDefault();
+            document.getElementById("output").innerText = "Running...";
+
+            const formData = new FormData(form);
+
+            const response = await fetch("/run", {
+                method: "POST",
+                body: formData
+            });
+
+            const result = await response.json();
+            document.getElementById("output").innerText = result.output;
+        };
+
+        // theme switcher
+        const themeSelect = document.getElementById("theme");
+
+        // Switch themes
+        themeSelect.addEventListener("change", function () {
+            if (this.value === "hacker") {
+                document.documentElement.setAttribute("data-theme", "hacker");
+            } else {
+                document.documentElement.removeAttribute("data-theme");
+            }
+        });
+
+        //  SCROLL SYNC 
+        textarea.addEventListener("scroll", () => {
+            lineNumbers.scrollTop = textarea.scrollTop;
+        });
+
+
+
+        // Ctrl + Enter / Cmd + Enter to run code
+        textarea.addEventListener("keydown", function (e) {
+            if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+                e.preventDefault();
+                form.requestSubmit(); // triggers form submit
+            }
+        });
+
+        const lineNumbers = document.getElementById("lineNumbers");
+
+        // Update line numbers
+        function updateLineNumbers() {
+            const lines = textarea.value.split("\n").length;
+            let numbers = "";
+            for (let i = 1; i <= lines; i++) {
+                numbers += i + "\n";
+            }
+            lineNumbers.textContent = numbers;
+        }
+
+        // Sync scrolling
+        textarea.addEventListener("scroll", () => {
+            lineNumbers.scrollTop = textarea.scrollTop;
+        });
+
+        // Update on typing & language change
+        textarea.addEventListener("input", updateLineNumbers);
+
+        // Initial load
+        updateLineNumbers();
+
+
+
+        // TAB support
+        textarea.addEventListener("keydown", function (e) {
+            if (e.key === "Tab") {
+                e.preventDefault();
+                const start = this.selectionStart;
+                const end = this.selectionEnd;
+
+                this.value =
+                    this.value.substring(0, start) +
+                    "    " +
+                    this.value.substring(end);
+
+                this.selectionStart = this.selectionEnd = start + 4;
+            }
+        });
+    </script>
+
+</body>
+
+</html>
