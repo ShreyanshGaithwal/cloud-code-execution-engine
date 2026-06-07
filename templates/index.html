@@ -14,33 +14,47 @@
 
 <body>
 
-<!-- REPLACE ONLY THIS PART INSIDE index.html HEADER -->
+    <!-- REPLACE ONLY THIS PART INSIDE index.html HEADER -->
 
-<div class="header">
+    <div class="header">
 
-    ☁ Cloud Code Execution Engine
+        ☁ Cloud Code Execution Engine
 
-    <div class="auth-buttons">
+        <div class="auth-buttons">
 
-        {% if username %}
+            {% if username %}
 
-            <span class="user-name">
-                👤 {{ username }}
-            </span>
+            <div class="dropdown">
 
-            <a href="/logout">Logout</a>
+                <button class="dropbtn">
+                    👤 {{ username }} ▼
+                </button>
 
-        {% else %}
+                <div class="dropdown-content">
+
+                    <a href="/history">
+                        Execution History
+                    </a>
+
+                    <a href="/logout">
+                        Logout
+                    </a>
+
+                </div>
+
+            </div>
+
+            {% else %}
 
             <a href="/login">Login</a>
             <a href="/signup">Signup</a>
 
-        {% endif %}
+            {% endif %}
+
+        </div>
 
     </div>
-
-</div>
-</div>
+    </div>
 
     <div class="container">
 

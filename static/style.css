@@ -48,6 +48,7 @@ body {
     font-family: 'Orbitron', sans-serif;
     letter-spacing: 2px;
 }
+
 .header {
     display: flex;
     justify-content: space-between;
@@ -121,7 +122,8 @@ button {
     background: var(--bg-panel);
     border: 1px solid var(--accent);
     border-radius: 8px;
-    overflow: hidden;   /* 🔥 CRITICAL */
+    overflow: hidden;
+    /* 🔥 CRITICAL */
 }
 
 .line-numbers {
@@ -135,9 +137,50 @@ button {
     text-align: right;
     user-select: none;
     white-space: pre;
-    overflow: hidden;   /* 🔥 CRITICAL */
+    overflow: hidden;
+    /* 🔥 CRITICAL */
 }
 
+
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.dropbtn {
+    background: var(--button);
+    border: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    right: 0;
+    min-width: 180px;
+    background: var(--bg-panel);
+    border: 1px solid var(--accent);
+    border-radius: 6px;
+    z-index: 100;
+}
+
+.dropdown-content a {
+    display: block;
+    padding: 10px;
+    text-decoration: none;
+    color: var(--text-main);
+}
+
+.dropdown-content a:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
 
 
 textarea {
@@ -151,8 +194,33 @@ textarea {
     border: none;
     resize: none;
     outline: none;
-    overflow: auto;     /* textarea scrolls */
+    overflow: auto;
+    /* textarea scrolls */
 }
+
+.history-card {
+    background: var(--bg-panel);
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+.history-code pre,
+.history-output pre {
+    margin: 0;
+    padding: 10px;
+    height: auto;
+    /* IMPORTANT */
+    min-height: auto;
+    width: 100%;
+    overflow-x: auto;
+
+    background: #111;
+    border-radius: 6px;
+    white-space: pre-wrap;
+}
+
 pre {
     width: 50%;
     height: 420px;
@@ -170,7 +238,8 @@ pre {
     opacity: 0.8;
 }
 
-textarea, pre {
+textarea,
+pre {
     font-family: 'JetBrains Mono', monospace;
     font-size: 14px;
 }
@@ -178,7 +247,7 @@ textarea, pre {
 [data-theme="hacker"] .header {
     text-shadow: 0 0 8px #00ff00;
 }
+
 [data-theme="hacker"] button {
     box-shadow: 0 0 8px #00ff00;
 }
-

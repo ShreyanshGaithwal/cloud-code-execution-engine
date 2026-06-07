@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Execution History</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>Execution History</h2>
+
+        {% for record in records %}
+
+        <div class="history-card">
+
+            <p>
+                <strong>Language:</strong>
+                {{ record.language }}
+            </p>
+
+            <p>
+                <strong>Time:</strong>
+                {{ record.timestamp }}
+            </p>
+            <div class="history-code">
+                <pre>{{ record.code }}</pre>
+            </div>
+
+            <div class="history-output">
+                <pre>{{ record.output }}</pre>
+            </div>
+
+        </div>
+
+        <hr>
+
+        {% endfor %}
+
+    </div>
+
+</body>
+
+</html>

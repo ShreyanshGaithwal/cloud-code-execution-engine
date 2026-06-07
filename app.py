@@ -3,6 +3,7 @@ from flask_sqlalchemy import SQLAlchemy
 
 from executor import execute_code
 from security import is_safe_code
+from datetime import datetime
 
 app = Flask(__name__)
 
@@ -41,7 +42,34 @@ class User(DB.Model):
         nullable=False
     )
 
+class ExecutionHistory(DB.Model):
+    id = DB.Column(DB.Integer, primary_key=True)
 
+    user_id = DB.Column(
+        DB.Integer,
+        DB.ForeignKey("user.id"),
+        nullable=False
+    )
+
+    language = DB.Column(
+        DB.String(20),
+        nullable=False
+    )
+
+    code = DB.Column(
+        DB.Text,
+        nullable=False
+    )
+
+    output = DB.Column(
+        DB.Text,
+        nullable=False
+    )
+
+    timestamp = DB.Column(
+        DB.DateTime,
+        default=datetime.utcnow
+    )
 # =========================
 # CREATE DATABASE
 # =========================
@@ -161,10 +189,40 @@ def run_code():
 
     # Execute code
     output = execute_code(code, language)
+    
+    if "user_id" in session:
+
+        history = ExecutionHistory(
+            user_id=session["user_id"],
+            language=language,
+            code=code,
+            output=output
+        )
+
+        DB.session.add(history)
+        DB.session.commit()
 
     return jsonify({
         "output": output
     })
+
+@app.route("/history")
+def history():
+
+    if "user_id" not in session:
+        return redirect("/login")
+
+    records = (
+        ExecutionHistory.query
+        .filter_by(user_id=session["user_id"])
+        .order_by(ExecutionHistory.timestamp.desc())
+        .all()
+    )
+
+    return render_template(
+        "history.html",
+        records=records
+    )
 
 
 # =========================
