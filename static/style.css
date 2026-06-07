@@ -251,3 +251,92 @@ pre {
 [data-theme="hacker"] button {
     box-shadow: 0 0 8px #00ff00;
 }
+
+
+/* =========================
+   AUTH PAGES
+========================= */
+
+.auth-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.auth-card {
+    width: 420px;
+    padding: 35px;
+
+    background: rgba(255,255,255,0.05);
+
+    backdrop-filter: blur(10px);
+
+    border: 1px solid rgba(255,255,255,0.1);
+
+    border-radius: 15px;
+
+    box-shadow:
+        0 8px 25px rgba(0,0,0,0.4);
+}
+
+.auth-card h1 {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.auth-subtitle {
+    text-align: center;
+    opacity: 0.8;
+    margin-bottom: 30px;
+}
+
+.auth-input {
+    width: 100%;
+    padding: 12px;
+
+    margin-top: 6px;
+    margin-bottom: 18px;
+
+    border-radius: 8px;
+
+    border: 1px solid var(--accent);
+
+    background: var(--bg-panel);
+
+    color: var(--text-main);
+
+    font-size: 15px;
+}
+
+.auth-btn {
+    width: 100%;
+
+    padding: 12px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    font-size: 15px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    background: var(--button);
+}
+
+.auth-btn:hover {
+    transform: translateY(-2px);
+}
+
+.auth-link {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.auth-link a {
+    color: var(--accent);
+    text-decoration: none;
+}

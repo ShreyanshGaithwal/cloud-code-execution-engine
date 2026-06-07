@@ -70,6 +70,8 @@ class ExecutionHistory(DB.Model):
         DB.DateTime,
         default=datetime.utcnow
     )
+    
+
 # =========================
 # CREATE DATABASE
 # =========================
@@ -223,7 +225,7 @@ def history():
         "history.html",
         records=records
     )
-
+ 
 
 # =========================
 # MAIN
